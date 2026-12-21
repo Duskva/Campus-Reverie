@@ -1,6 +1,6 @@
-# 奶娃漫游中原科技 · 许昌校区
+# 校园漫游记 · 中原科技学院许昌校区
 
-[**下载 Windows 离线游戏包（约 170 MB）**](https://github.com/Pixel-Wang/xuchang-campus-walk/releases/latest/download/Xuchang-Campus-Walk-Windows.zip)　·　[所有版本](https://github.com/Pixel-Wang/xuchang-campus-walk/releases)
+[**下载 Windows 离线游戏包（约 170 MB）**](https://github.com/Pixel-Wang/Campus-Reverie/releases/latest/download/Xuchang-Campus-Walk-Windows.zip)　·　[所有版本](https://github.com/Pixel-Wang/Campus-Reverie/releases)
 
 ## 开始游戏
 
