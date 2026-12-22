@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#72bbf6">
+  <title>奶娃漫游中原科技</title>
+  <link rel="icon" href="./wing.svg">
+  <script type="module" crossorigin src="./assets/index-BzanKkBd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcNyIJeU.css">
+</head>
+<body>
+<div id="page-load">
+  <style>
+    #page-load{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;box-sizing:border-box;padding:clamp(28px,7vw,105px);color:#fff;background:linear-gradient(0deg,#071634ed,#1b243961 58%,#101b321f),url(./late-light.jpg) center center / cover,#13233f;font:16px/1.7 "Microsoft YaHei",sans-serif}
+    #page-load h2{font-size:clamp(29px,5vw,68px);font-weight:800;letter-spacing:.04em;margin:7px 0 18px;line-height:1.2}
+    #page-load small{font-size:14px;letter-spacing:.18em;color:#fff1d2}
+    #page-load a{color:white;text-decoration:underline;text-underline-offset:4px}
+    #page-load p{font-size:14px;color:#d3dce9;margin:6px 0}
+    #page-status{margin-top:14px;font-size:17px}
+    #page-status:before{display:inline-block;content:"";width:10px;height:10px;border-radius:50%;margin-right:12px;background:#ffda83;box-shadow:0 0 12px #ffad44}
+  </style>
+  <div>
+    <small>中原科技学院　·　许昌校区</small>
+    <h2>奶娃漫游中原科技</h2>
+    <div id="page-status" role="status">正在加载校园场景…</div>
+    <p>首次进入需要下载三维模型，建议使用电脑和键鼠。</p>
+    <p><a href="./?quality=lite">切换流畅画质</a>　 ·　 <a href="./">重新加载</a></p>
+  </div>
+  <script>
+    window.campusLoadFailed=function(){
+      const el=document.getElementById('page-status')
+      if(el){el.dataset.error='1';el.textContent='加载失败，请检查网络和浏览器的 WebGL 支持后重试'}
+    }
+    window.addEventListener('error',function(e){
+      if(e.error||e.target?.tagName==='SCRIPT')window.campusLoadFailed()
+    },true)
+  </script>
+</div>
+
+
+  <canvas id="world" aria-label="第三人称校园漫游，点击锁定鼠标"></canvas>
+  <header>
+    <div class="brand"><img src="./wing.svg" alt=""><div><h1>奶娃漫游中原科技</h1><div class="place"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="place">试跑场</span></div></div></div>
+    <nav>
+      <div class="glass meter"><i></i><strong id="mode">待机</strong><em></em><svg viewBox="0 0 24 24"><path d="M2 18a10 10 0 1 1 20 0M12 14l5-6M5 14h1M12 6v1M18 14h1"/><circle cx="12" cy="14" r="1"/></svg><span id="speed">0.0</span><small>m/s</small><em></em><svg viewBox="0 0 24 24"><path d="M3 20h18M12 16V3M6 9l6-6 6 6"/></svg><span id="height">0.0</span><small>m</small></div>
+      <button class="glass" id="travel" aria-label="校园传送" title="校园传送 (M)" aria-keyshortcuts="M" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 8l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 13v6m6-4v7"/><path d="M16 6q0 3-4 7-4-4-4-7a4 4 0 0 1 8 0Z" fill="#254969"/><circle cx="12" cy="6" r="1"/></svg><span>传送</span></button>
+      <div id="weather" class="glass">
+        <button id="sky" aria-pressed="false"><i></i><span>晴天</span></button>
+        <button id="forecast" aria-label="选择天气" aria-expanded="false" aria-controls="climates" title="选择天气 (T)"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="climates" hidden>
+          <button data-sky="sun"><i></i>晴天</button>
+          <button data-sky="dusk"><i></i>晚霞</button>
+          <button data-sky="rain"><i></i>雨天</button>
+          <button data-sky="snow"><i></i>雪天</button>
+        </div>
+      </div>
+      <button class="glass" id="fullscreen" aria-label="全屏" aria-pressed="false" aria-keyshortcuts="F" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+      <button class="glass" id="help" aria-label="操作指南" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2M12 17h.01"/></svg></button>
+      <button class="glass" id="pause" aria-label="暂停" title="暂停 (Esc)"><svg viewBox="0 0 24 24" style="stroke-width:4"><path d="M8 6v12M16 6v12"/></svg></button>
+    </nav>
+    <div id="campus-look" class="glass" hidden role="group" aria-label="全校画风" aria-keyshortcuts="J" title="切换全校画风 (J)">
+      <button data-look="original" aria-pressed="true">原版</button>
+      <button data-look="real" aria-pressed="false">写实</button>
+      <button data-look="ultra" aria-pressed="false">极致写实</button>
+      <kbd>J</kbd>
+    </div>
+  </header>
+  <aside id="radar" hidden aria-label="校园小地图">
+    <div id="nearby"><button id="expandMap" title="展开校园地图 (G)" aria-label="展开校园地图"></button></div>
+    <span class="north">N</span><button id="openMap" class="glass" title="校园地图 (G)" aria-label="打开校园地图"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6m-4 4-6 6"/></svg></button>
+  </aside>
+  <footer><div id="hint">正在准备场景…</div>
+    <div class="glass keys driveKeys">
+      <span><kbd>W</kbd> 前进</span>
+      <span><kbd>S</kbd> 减速 / 倒车</span>
+      <span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+      <span><kbd>Shift</kbd> 加速</span>
+      <span><kbd>空格</kbd> 刹车</span>
+      <span><kbd>C</kbd> 回看</span>
+      <span><kbd>V</kbd> 停车下车</span>
+        <span><kbd>X</kbd> <b id="carView">第一人称</b></span>
+      <span><kbd>R</kbd> 重置</span>
+      <span id="driftKey" hidden><kbd>Q</kbd> 漂移</span>
+    </div>
+    <div class="glass keys">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+      <span><kbd>Shift</kbd> 加速</span>
+      <span><kbd>空格</kbd> <b id="jump">跳跃</b></span>
+      <span><kbd>空格 ×2</kbd> <b id="fly">飞行</b></span>
+      <span id="down" hidden><kbd>Q</kbd> 下降</span>
+      <span id="party"><kbd>P</kbd><b>星糖炮</b></span>
+      <span id="punch"><kbd>左键</kbd><b>出拳</b></span>
+      <span id="laugh"><kbd>右键</kbd> 捧腹大笑</span>
+      <span><kbd>C</kbd> 正面</span>
+      <span><kbd>G</kbd> 地图</span>
+      <span><kbd>T</kbd> 天气</span>
+      <span><kbd>M</kbd> 传送</span>
+      <span><kbd>F</kbd> 全屏</span>
+      <span><kbd>R</kbd> 重置</span>
+    </div>
+  </footer>
+  <dialog aria-labelledby="menuTitle">
+    <div id="pausePane">
+    <img src="./wing.svg" alt=""><h2 id="menuTitle">暂停漫游</h2>
+    <section>
+      <p>双击空格并按住第二下起飞。按住 W 和 Q 可以边前飞边下降。请避开浏览器的关闭标签页快捷键 Ctrl + W。</p>
+      <dl>
+        <dt>W A S D　/　Shift</dt><dd>移动 / 按住加速</dd>
+        <dt>点击画面　/　滚轮</dt><dd>锁定视角控制 / 缩放</dd>
+        <dt>移动鼠标</dt><dd>环绕角色，可拖动</dd>
+        <dt>空格　/　双击空格</dt><dd>跳跃 / 切换飞行</dd>
+        <dt>飞行时按住 W</dt><dd>伸拳前飞，按 Shift 加速并拉出尾迹</dd>
+        <dt>按住 C</dt><dd>正面跟拍，松开返回</dd>
+        <dt>B</dt><dd>直达晚霞流星，再按回晴天</dd>
+          <dt>V　/　E</dt><dd>靠近跑车、摩托车、奥迪 A8L 或奔驰 E 300 上车 / 看车。多辆车在附近时按 Tab 换车。饮水机旁按 E 接水</dd>
+          <dt>驾驶时 W S / A D</dt><dd>前进、减速倒车 / 左右转向，Shift 加速。车速越快，行人被撞得越远</dd>
+          <dt>驾驶时 X / C</dt><dd>切换第一、第三人称 / 按住回看，鼠标环视</dd>
+          <dt>驾驶时空格 / V</dt><dd>刹车 / 自动停稳后下车，R 将人和车送回玉成门</dd>
+          <dt>跑车漂移</dt><dd>车速达 30 km/h 后，转向时按住 Q，松开 Q 和方向键回正</dd>
+        <dt>G　/　T</dt><dd>校园地图 / 晴天、晚霞、雨、雪循环</dd>
+        <dt>P　/　K</dt><dd>肩扛或收起星糖炮 / 直接放彩纸。飞行、大笑、乘车时暂时收起</dd>
+        <dt>鼠标左键</dt><dd>肩扛时放彩纸，空手时交替出拳，能击倒面前的行人</dd>
+        <dt>鼠标右键</dt><dd>地面捧腹大笑，原地自动切正面</dd>
+        <dt>空格　/　Q</dt><dd>上升 / 下降，松开悬停</dd>
+        <dt>M　/　F</dt><dd>校园传送 / 切换全屏</dd>
+        <dt>R　/　Esc</dt><dd>回到出生点 / 暂停</dd>
+      </dl>
+    </section>
+    <button id="resume">继续漫游</button>
+    <div class="pause-actions"><button id="pauseTravel">校园传送 · M</button><button id="pauseScreen">全屏 · F</button></div>
+    <a href="./film.html" id="film" target="_blank" rel="noopener">▷　观看宣传片《许昌校区漫游》</a>
+    <small>角色制作　bingloe / SOR2171</small>
+    </div>
+    <div id="waypoints" hidden>
+      <div class="picker-head">
+        <div><h2 id="pickerTitle">校园传送</h2><p id="pickerHint">选择目的地，立即前往</p></div>
+        <button id="switchMap">校园地图 · G</button>
+        <button id="closeTravel" aria-label="关闭传送菜单" title="返回 (M / Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div id="destinations"></div>
+      <div id="atlas" hidden><span class="north">N</span></div>
+    </div>
+    <div id="menuNotice" role="status"></div>
+  </dialog>
+</body></html>
