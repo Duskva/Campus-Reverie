@@ -1,6 +1,6 @@
 # 校园漫游记 · 中原科技学院许昌校区
 
-[**下载 Windows 离线游戏包（约 170 MB）**](https://github.com/Pixel-Wang/Campus-Reverie/releases/latest/download/Xuchang-Campus-Walk-Windows.zip)　·　[所有版本](https://github.com/Pixel-Wang/Campus-Reverie/releases)
+[**下载 Windows 离线游戏包（约 181 MiB）**](https://github.com/Duskva/Campus-Reverie/releases/latest/download/Xuchang-Campus-Walk-Windows.zip)　·　[所有版本](https://github.com/Duskva/Campus-Reverie/releases)
 
 ## 开始游戏
 
@@ -19,8 +19,12 @@
 | 飞行时空格 / Q | 上升 / 下降 |
 | G / M | 打开全图 / 传送菜单 |
 | T / B | 切换天气 / 晚霞 |
-| V / X | 跑车旁上下车 / 切换驾驶视角 |
-| R | 将人和车送回玉成门 |
+| 鼠标左键 | 空手出拳，靠近可击倒行人 |
+| P / K | 装备或收起星糖炮 / 放彩纸 |
+| Tab / V / X | 选车 / 上下车 / 切换驾驶视角 |
+| 驾驶时 W / S | 前进 / 减速或倒车，撞到行人可将其撞飞 |
+| J | 切换画风 |
+| R | 复位主角、行人和四辆车 |
 | F / Esc | 全屏 / 暂停 |
 
 退出游戏时，关闭游戏标签页和启动窗口即可。
